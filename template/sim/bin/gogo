@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+usage() { echo 'Usage: gogo <pattern> [-vl|-vcs]'; echo 'Runs sim/pattern/<pattern>/ptn.sv; default: -vcs'; }
+if [[ $# -eq 0 || ${1:-} == -h || ${1:-} == --help ]]; then usage; exit 0; fi
+pattern=$1; shift
+[[ "$pattern" =~ ^[A-Za-z0-9_-]+$ ]] || { echo 'Invalid pattern name' >&2; exit 2; }
+sim=vcs
+if [[ $# -gt 0 ]]; then case "$1" in -vl) sim=verilator;; -vcs) sim=vcs;; *) usage >&2; exit 2;; esac; shift; fi
+[[ $# -eq 0 ]] || { usage >&2; exit 2; }
+ptn="$root/sim/pattern/$pattern/ptn.sv"
+[[ -f "$ptn" ]] || { echo "Missing $ptn" >&2; exit 2; }
+dut_source="${DUT_SOURCE:-$root/hdl/top/dig_top.sv}"
+[[ -f "$dut_source" ]] || { echo "Missing RTL source: $dut_source; provide project RTL or set DUT_SOURCE and adapt project_tb" >&2; exit 2; }
+run="$root/sim/build/$sim/$pattern"; logs="$root/sim/logs/$sim/$pattern"; waves="$root/sim/waves/$sim/$pattern"
+mkdir -p "$run" "$logs" "$waves"
+cd "$root"
+if [[ "$sim" == verilator ]]; then
+ verilator --binary --timing --trace --top-module project_tb -Mdir "$run" -I"$root/sim/src/stimv" -I"$root/sim/pattern/$pattern" "$dut_source" "$root/sim/src/stimv/project_tb.sv" > "$logs/compile.log" 2>&1 || { cat "$logs/compile.log"; exit 1; }
+ exe="$run/Vproject_tb"
+else
+ vcs -sverilog -full64 -debug_access+all +incdir+"$root/sim/src/stimv" +incdir+"$root/sim/pattern/$pattern" "$dut_source" "$root/sim/src/stimv/project_tb.sv" -o "$run/simv" > "$logs/compile.log" 2>&1 || { cat "$logs/compile.log"; exit 1; }
+ exe="$run/simv"
+fi
+"$exe" +wave="$waves/wave.vcd" > "$logs/simulation.log" 2>&1 || { cat "$logs/simulation.log"; exit 1; }
+cat "$logs/simulation.log"
+echo "Wave: $waves/wave.vcd"

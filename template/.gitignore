@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+sim/results/
+sim/build/
+sim/logs/
+sim/waves/
+sim/cm_vdb/
+sim/**/sim_build*/
+sim/**/results.xml
+sim/**/latest*
+sim/**/dump.vcd
+sim/**/dump.fsdb

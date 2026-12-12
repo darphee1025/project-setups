@@ -1,0 +1,17 @@
+NAME,SOFT_DFLT,SRC0,SRC1,SRC2,SRC3,ATTR,NOTE
+por_n_i,,,,,,input,asynchronous power-on reset
+run_dig_i,,,,,,input,digital run qualification
+soft_reset_i,,,,,,input,software reset request active high
+scan_rst_n,,,,,,input,scan reset active low
+reg_rst_n_o,N,por_n_i,run_dig_i,soft_reset_i,,output,RST_HOLD state after 30 sys_clk cycles
+sys_rst_n_o,N,reg_rst_n_o,run_dig_i,soft_reset_i,,output,RST_NORM state one sys_clk after RST_HOLD
+ref_rst_n_o,,sys_rst_n_o,,,,output,asynchronous assertion and synchronous release in ref_clk domain
+csa_rst_n_o,,sys_rst_n_o,en_auto_cal_i,,,output,asynchronous assertion and synchronous release in csa_clk domain
+sadc_rst_n_o,,sys_rst_n_o,,,,output,asynchronous assertion and synchronous release in sadc_clk domain
+dadc_rst_n_o,,sys_rst_n_o,,,,output,asynchronous assertion and synchronous release in dadc_clk domain
+ref_rst_n,,ref_rst_n_o,scan_rst_n,,,output,scan_mode selects scan_rst_n
+sys_rst_n,,sys_rst_n_o,scan_rst_n,,,output,scan_mode selects scan_rst_n
+reg_rst_n,,reg_rst_n_o,scan_rst_n,,,output,scan_mode selects scan_rst_n
+csa_rst_n,,csa_rst_n_o,scan_rst_n,,,output,scan_mode selects scan_rst_n
+sadc_rst_n,,sadc_rst_n_o,scan_rst_n,,,output,scan_mode selects scan_rst_n
+dadc_rst_n,,dadc_rst_n_o,scan_rst_n,,,output,scan_mode selects scan_rst_n

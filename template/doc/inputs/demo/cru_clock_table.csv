@@ -1,0 +1,19 @@
+NAME,SEL,SRC0,SRC1,MUX_DFLT,DIV,DIV_WIDTH,DIV_DFLT,OCC,INV,ICG,ICG_DFLT,ATTR,NOTE
+scan_mode,,,,,,,,,,,,input,scan/test mode select
+scan_clk,,,,,,,,,,,,input,scan clock
+sck_i,,,,,,,,,,,,input,SPI clock up to 10 MHz
+osc_clk1_i,,,,,,,,,,,,input,28 MHz system oscillator
+osc_clk2_i,,,,,,,,,,,,input,100 kHz reference oscillator
+Clock Generate,,,,,,,,,,,,,
+spi_clk,scan_mode,sck_i,scan_clk,0,,,,,,,,output,function clock or scan clock
+spi_clk_inv,scan_mode,sck_i,scan_clk,0,,,,,Y,,,output,function clock inverted before scan mux
+sys_clk,scan_mode,osc_clk1_i,scan_clk,0,,,,,,Y,Y,output,low-power gate bypassed in scan mode
+ref_clk,scan_mode,osc_clk2_i,scan_clk,0,,,,,,Y,Y,output,low-power gate bypassed in scan mode
+user_reg_clk,scan_mode,sys_clk,scan_clk,0,,,,,,Y,N,output,user_reg_vld_i gate
+lbist_ctrl_clk,scan_mode,sys_clk,scan_clk,0,,,,,,Y,N,output,otp_lbist_en_i or self_test_m_i gate
+lbist_clk,scan_mode,sys_clk,scan_clk,0,,,,,,Y,N,output,lbist_clk_en_i gate
+csa_clk,scan_mode,sys_clk,scan_clk,0,clk_div_even,2,4,,,Y,N,output,enable en_csa_i; selectable divide 1/2/4/8
+sadc_clk,scan_mode,sys_clk,scan_clk,0,clk_div_even,2,2,,,,,output,enable en_sadc_i; selectable divide 1/2/4/8
+sadc_clkn,scan_mode,sys_clk,scan_clk,0,clk_div_even,2,2,,Y,,,output,inverted SADC functional clock
+dadc_clk,scan_mode,sys_clk,scan_clk,0,clk_div_even,2,1,,,,,output,enable en_dadc_i; selectable divide 1/2/4/8
+dadc_clkn,scan_mode,sys_clk,scan_clk,0,clk_div_even,2,1,,Y,,,output,inverted DADC functional clock

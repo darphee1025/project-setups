@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+sim_build*/
+obj_dir/
+results/
+results.xml
+*.vcd
+*.fst
+*.fsdb
+*.log

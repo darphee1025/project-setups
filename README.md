@@ -46,6 +46,10 @@ project-setups my_chip /path/to/my_chip
 
 ## 工程目录结构
 
+[![生成工程的三栏目录树](docs/template-tree.png)](docs/template-tree.png)
+
+点击图片查看高清原图。图中保留空目录，省略 `.gitkeep` 和缓存文件。
+
 运行 `project-setups my_chip` 后，`template/` 的内容直接放在 `my_chip/` 下。下图展示前两级目录和根目录的三个常用文件。
 
 ```text

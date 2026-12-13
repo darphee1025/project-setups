@@ -44,6 +44,44 @@ project-setups my_chip /path/to/my_chip
 
 创建脚本不会覆盖已有目录；生成的文件和目录默认权限为 `755`。当前仿真 Makefile 不支持源路径包含空格。
 
+## 工程目录结构
+
+运行 `project-setups my_chip` 后，`template/` 的内容直接放在 `my_chip/` 下。下图展示前两级目录和根目录的三个常用文件。
+
+```text
+my_chip/
+├── Makefile       # 工程命令入口
+├── project.mk     # 工程名称
+├── setup.sh       # 环境初始化
+├── doc            # 设计文档与生成脚本
+│   ├── inputs
+│   ├── outputs
+│   ├── reference
+│   └── scripts
+├── env            # 环境配置
+├── filelist       # RTL 文件清单
+├── fpga           # FPGA 适配
+│   └── rtl
+├── hdl            # 设计 RTL
+│   ├── common
+│   ├── cru
+│   └── top
+├── model          # 仿真模型
+├── sim            # 验证环境
+│   ├── bin
+│   ├── cocotb
+│   ├── formal
+│   ├── pattern
+│   ├── pyuvm
+│   └── src
+└── syn            # 综合与实现配置
+    ├── config
+    ├── dc
+    ├── fm
+    ├── tmax
+    └── vivado
+```
+
 ## 模板内容
 
 - 根目录 `AGENTS.md`：项目工作原则、skill 和交付路径。

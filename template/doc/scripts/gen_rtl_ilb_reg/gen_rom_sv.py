@@ -14,9 +14,9 @@ from openpyxl import load_workbook
 from gen_rom_dat import byte_from_row, modbus_crc16, parse_int
 
 
-DEFAULT_INPUT = "JWQ79803_OTP_Config.xlsm"
+DEFAULT_INPUT = "OTP_Config.xlsm"
 DEFAULT_SHEET = "efuse_table"
-DEFAULT_OUTPUT = "jwq79803_efuse_rom_pkg.sv"
+DEFAULT_OUTPUT = "efuse_rom_pkg.sv"
 
 
 SV_KEYWORDS = {
@@ -348,7 +348,7 @@ def main() -> int:
     parser.add_argument("-o", "--output", default=DEFAULT_OUTPUT, help="output .sv file")
     parser.add_argument(
         "--package",
-        default="jwq79803_efuse_rom_pkg",
+        default="efuse_rom_pkg",
         help="generated SystemVerilog package name",
     )
     args = parser.parse_args()

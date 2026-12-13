@@ -29,11 +29,11 @@ DEFAULTS = {
     'outputs_dir': 'outputs',
     'scripts_dir': 'scripts',
     'interface': {
-        'prefix': 'JWQ796x_interface_',
+        'prefix': 'interface_',
         'sheet': 'interface',
     },
     'registers': {
-        'prefix': 'JWQ796x_registers_',
+        'prefix': 'registers_',
         'name_template': 'reg_{name}',
     },
 }
@@ -107,7 +107,7 @@ def discover(inputs_dir: Path, prefix: str):
 
 
 def gen_interface(cfg, inputs_dir, outputs_dir, scripts_dir):
-    """为每个 JWQ79825_interface_<xxxx>.xlsx 生成顶层 SV。"""
+    """为每个 interface_<xxxx>.xlsx 生成顶层 SV。"""
     prefix = cfg['interface']['prefix']
     sheet = cfg['interface']['sheet']
     gen_top = scripts_dir / 'gen_top.py'
@@ -132,7 +132,7 @@ def gen_interface(cfg, inputs_dir, outputs_dir, scripts_dir):
 
 
 def gen_registers(cfg, inputs_dir, outputs_dir, scripts_dir):
-    """为每个 JWQ79825_registers_<xxxx>.xlsx 生成寄存器 RTL/tex/task。"""
+    """为每个 registers_<xxxx>.xlsx 生成寄存器 RTL/tex/task。"""
     prefix = cfg['registers']['prefix']
     name_template = cfg['registers']['name_template']
 
@@ -165,7 +165,7 @@ def parse_args():
     parser.add_argument(
         "--registers-only",
         action="store_true",
-        help="generate the three JWQ79803 ILB banks in hdl/reg_bus and tasks in model/ilb_reg_bank",
+        help="generate the three ILB banks in hdl/reg_bus and tasks in model/ilb_reg_bank",
     )
     return parser.parse_args()
 
@@ -185,13 +185,13 @@ def main():
         task_dir = project / "model" / "ilb_reg_bank"
         rtl_dir.mkdir(parents=True, exist_ok=True)
         task_dir.mkdir(parents=True, exist_ok=True)
-        banks = ("79803", "otp", "user")
+        banks = ("chip", "otp", "user")
         outputs = (("rtl", ".sv"), ("task", "_task.sv"),
                    ("task_define", "_task_define.svh"))
         name_width = max(len(f"ilb_reg_bank_{bank}{suffix}")
                          for bank in banks for _, suffix in outputs)
         for bank in banks:
-            workbook = inputs / f"JWQ79803_registers_{bank}.xlsx"
+            workbook = inputs / f"registers_{bank}.xlsx"
             name = f"ilb_reg_bank_{bank}"
             for kind, suffix in outputs:
                 output_dir = rtl_dir if kind == "rtl" else task_dir

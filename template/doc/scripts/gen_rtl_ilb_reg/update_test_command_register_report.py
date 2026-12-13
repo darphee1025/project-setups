@@ -10,7 +10,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-REPORT = ROOT / 'doc/outputs/JWQ79825_design_report/JWQ79825_design_report.md'
+REPORT = ROOT / 'doc/outputs/design_report/design_report.md'
 ASSETS = REPORT.parent / 'svgs/rd_test'
 SPECS = REPORT.parent / 'specs/rd_test_registers.json'
 spec = importlib.util.spec_from_file_location('bitfield', ROOT/'doc/scripts/make_bitfield_svg.py')

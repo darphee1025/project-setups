@@ -4,7 +4,7 @@
 reg_addr_size = 8
 reg_data_size = 8
 
-interface_sys = "`jwq79803"
+interface_sys = "`project"
 
 # Access type sets for O(1) lookup
 wr_np_list = frozenset(['R/W/NP', 'W/R/NP'])

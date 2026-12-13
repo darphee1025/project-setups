@@ -94,7 +94,7 @@ def emit_field(register, field, dft_user_bank=False):
 
 def gen_rtl_block(args, reglist, regmap):
     print("/*=====================================================================")
-    print("Project    : JWQ79803")
+    print("Project    : ILB")
     print(f"File       : {args.name}.sv")
     print("Function   : Generated ILB register bank")
     print("Description: Register storage, field decode and zero-wait access.")

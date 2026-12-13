@@ -15,7 +15,7 @@ from gen_top import SCAN_HEADERS, read_interface_ports
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_WORKBOOK = PROJECT_ROOT / "doc/outputs/JWQ79803_MPW_analog_digital_interface.xlsx"
+DEFAULT_WORKBOOK = PROJECT_ROOT / "doc/outputs/MPW_analog_digital_interface.xlsx"
 DEFAULT_RTL_DIR = PROJECT_ROOT / "hdl/top"
 CHECKSUM_PREFIX = b"// MPW interface generator SHA-256: "
 
@@ -96,7 +96,7 @@ PORT_DESCRIPTIONS = {
 def module_text(module, purpose, declarations, body):
     lines = [
         "/*=====================================================================",
-        "Project    : JWQ79803_MPW",
+        "Project    : MPW",
         f"File       : {module}.sv",
         "Author     : dfxiao",
         "Date       : 2026-11-29",

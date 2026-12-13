@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the auto RTL and verification collateral from JWQ79803 register XLSX."""
+"""Generate the auto RTL and verification collateral from the register XLSX."""
 
 from __future__ import annotations
 
@@ -171,7 +171,7 @@ def read_model(path: Path) -> list[Register]:
 
 def header(file_name: str, function: str, description: str) -> str:
     return f"""/*=====================================================================
-Project    : jwq79083
+Project    : project
 File       : {file_name}
 Author     : dfxiao
 Date       : 2026-07-06
@@ -358,7 +358,7 @@ def generate_pkg(package: str, class_name: str, regs: list[Register]) -> str:
 
 def generate_reg_top(user_regs: list[Register], chip_regs: list[Register]) -> str:
     user_ports = [f for r in user_regs for f in r.fields if f.ports_output]
-    lines = [header("reg_top.sv", "Top-level register bank decoder", "Splits the SPI register bus between 79803 and user register banks.").rstrip(), "module reg_top #(", "    parameter int UDLY = 1", ") (", "    input  logic                                  sys_clk,", "    input  logic                                  rst_n,", "           asic_cfg_reg_if.slave                  reg_bus" + ("," if user_ports else "")]
+    lines = [header("reg_top.sv", "Top-level register bank decoder", "Splits the SPI register bus between chip and user register banks.").rstrip(), "module reg_top #(", "    parameter int UDLY = 1", ") (", "    input  logic                                  sys_clk,", "    input  logic                                  rst_n,", "           asic_cfg_reg_if.slave                  reg_bus" + ("," if user_ports else "")]
     for idx, field_item in enumerate(user_ports):
         comma = "," if idx != len(user_ports) - 1 else ""
         lines.append(f"    output logic {width_decl(field_item.width)}                          {field_item.name}_o{comma}")
@@ -405,7 +405,7 @@ def generate_reg_top(user_regs: list[Register], chip_regs: list[Register]) -> st
         "    assign reg_bus.reg_error = user_sel ? u_user_reg_if.reg_error :",
         "                            chip_sel ? u_chip_reg_if.reg_error : reg_bus.reg_req;",
         "",
-        "    reg_79803_bank #(.UDLY(UDLY)) u_reg_79803_bank (",
+        "    reg_chip_bank #(.UDLY(UDLY)) u_reg_chip_bank (",
         "        .sys_clk(sys_clk),",
         "        .rst_n(rst_n),",
         "        .reg_bus(u_chip_reg_if.slave)",
@@ -581,7 +581,7 @@ VERILOG_SOURCES := \\
   $(PROJECT_ROOT)/rtl/common/spi_frame_pkg.sv \\
   $(PROJECT_ROOT)/rtl/spi/spi_capture.sv \\
   $(PROJECT_ROOT)/rtl/spi/spi_core.sv \\
-  $(PROJECT_ROOT)/rtl/reg/reg_79803_bank.sv \\
+  $(PROJECT_ROOT)/rtl/reg/reg_chip_bank.sv \\
   $(PROJECT_ROOT)/rtl/reg/reg_user_bank.sv \\
   $(PROJECT_ROOT)/rtl/reg/reg_top.sv \\
   $(PROJECT_ROOT)/rtl/top/dig_top.sv
@@ -694,8 +694,8 @@ def generate_makefile(src: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="auto")
-    parser.add_argument("--user-xlsx", default="JWQ79803_registers_user.xlsx")
-    parser.add_argument("--chip-xlsx", default="JWQ79803_registers_79803.xlsx")
+    parser.add_argument("--user-xlsx", default="registers_user.xlsx")
+    parser.add_argument("--chip-xlsx", default="registers_chip.xlsx")
     args = parser.parse_args()
 
     root = Path(args.root)
@@ -704,22 +704,22 @@ def main() -> int:
     chip_regs = read_model(Path(args.chip_xlsx))
     copy_existing(src_root, root)
     write_text(root / "rtl/reg/reg_user_bank.sv", generate_bank("reg_user_bank", "reg_user_bank.sv", user_regs))
-    write_text(root / "rtl/reg/reg_79803_bank.sv", generate_bank("reg_79803_bank", "reg_79803_bank.sv", chip_regs))
+    write_text(root / "rtl/reg/reg_chip_bank.sv", generate_bank("reg_chip_bank", "reg_chip_bank.sv", chip_regs))
     write_text(root / "rtl/reg/reg_top.sv", generate_reg_top(user_regs, chip_regs))
     write_text(root / "rtl/top/dig_top.sv", generate_dig_top(user_regs))
     write_text(root / "sim/sv/pkg/reg_user_cfg_pkg.sv", generate_pkg("reg_user_cfg_pkg", "reg_user_cfg", user_regs))
-    write_text(root / "sim/sv/pkg/reg_79803_cfg_pkg.sv", generate_pkg("reg_79803_cfg_pkg", "reg_79803_cfg", chip_regs))
+    write_text(root / "sim/sv/pkg/reg_chip_cfg_pkg.sv", generate_pkg("reg_chip_cfg_pkg", "reg_chip_cfg", chip_regs))
     write_text(root / "sim/sv/dig_top_system_tb.sv", generate_system_tb())
     write_text(root / "sim/cocotb/Makefile.cocotb", generate_cocotb_makefile())
     write_text(root / "sim/cocotb/test_dig_top_module.py", generate_cocotb_test())
-    for name in ["pattern_reg_79803_default.sv", "pattern_reg_user_default.sv", "pattern_reg_79803_rw.sv", "pattern_reg_user_rw.sv"]:
+    for name in ["pattern_reg_chip_default.sv", "pattern_reg_user_default.sv", "pattern_reg_chip_rw.sv", "pattern_reg_user_rw.sv"]:
         write_text(root / "sim/sv/patterns" / name, "// Generated placeholder; use package classes for directed system patterns.\n")
     write_text(root / "sim/rtl_filelist.f", "\n".join([
         "rtl/common/asic_cfg_reg_if.sv",
         "rtl/common/spi_frame_pkg.sv",
         "rtl/spi/spi_capture.sv",
         "rtl/spi/spi_core.sv",
-        "rtl/reg/reg_79803_bank.sv",
+        "rtl/reg/reg_chip_bank.sv",
         "rtl/reg/reg_user_bank.sv",
         "rtl/reg/reg_top.sv",
         "rtl/top/dig_top.sv",
@@ -730,11 +730,11 @@ def main() -> int:
         "rtl/common/spi_frame_pkg.sv",
         "rtl/spi/spi_capture.sv",
         "rtl/spi/spi_core.sv",
-        "rtl/reg/reg_79803_bank.sv",
+        "rtl/reg/reg_chip_bank.sv",
         "rtl/reg/reg_user_bank.sv",
         "rtl/reg/reg_top.sv",
         "rtl/top/dig_top.sv",
-        "sim/sv/pkg/reg_79803_cfg_pkg.sv",
+        "sim/sv/pkg/reg_chip_cfg_pkg.sv",
         "sim/sv/pkg/reg_user_cfg_pkg.sv",
         "sim/sv/vip/spi_master_phy.sv",
         "sim/sv/vip/spi_frame_bfm.sv",
@@ -742,7 +742,7 @@ def main() -> int:
         "",
     ]))
     write_text(root / "sim/Makefile", generate_makefile(Path("sim/Makefile")))
-    print(f"generated {root}: {len(chip_regs)} 79803 regs, {len(user_regs)} user regs")
+    print(f"generated {root}: {len(chip_regs)} chip regs, {len(user_regs)} user regs")
     return 0
 
 

@@ -11,7 +11,7 @@ import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
-REPORT = ROOT/'doc/outputs/JWQ79825_design_report/JWQ79825_design_report.md'
+REPORT = ROOT/'doc/outputs/design_report/design_report.md'
 SPECS = REPORT.parent/'specs/rd_test_registers.json'
 ASSETS = REPORT.parent/'svgs/registers_79825'
 

@@ -32,7 +32,7 @@ DEFAULT_SHEET_REGLIST = "IPREGLIST_rel1.0.0"
 DEFAULT_SHEET_REGMAP = "IPREGMAP_rel1.0.0"
 DEFAULT_TEMPLATE = str(INPUTS_DIR / "head.docx")
 DEFAULT_OUTPUT = str(OUTPUTS_DIR / "output.docx")
-DEFAULT_INPUT = str(INPUTS_DIR / "JWQ79803_registers.xlsx")
+DEFAULT_INPUT = str(INPUTS_DIR / "registers.xlsx")
 
 BORDER_NAMES = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
 BORDER_COLOR = '007088'

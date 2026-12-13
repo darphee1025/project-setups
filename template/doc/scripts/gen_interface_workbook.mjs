@@ -1,4 +1,4 @@
-// Regenerate the JWQ79803 MPW interface workbook from its project port list.
+// Regenerate the MPW interface workbook from its project port list.
 import { mkdtemp, rename, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -8,8 +8,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const template = path.join(root, 'doc/inputs/demo/interface_demo.xlsx');
-const source = path.join(root, 'doc/inputs/JWQ79803_MPW_interface_ports.xlsx');
-const output = path.join(root, 'doc/outputs/JWQ79803_MPW_analog_digital_interface.xlsx');
+const source = path.join(root, 'doc/inputs/MPW_interface_ports.xlsx');
+const output = path.join(root, 'doc/outputs/MPW_analog_digital_interface.xlsx');
 const require = createRequire(import.meta.url);
 const bundledNode = path.join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node');
 const entry = require.resolve('@oai/artifact-tool', { paths: [root, bundledNode] });
@@ -84,8 +84,8 @@ for (const [i, { start }] of groups.entries()) {
 
 const info = book.worksheets.getItem('Info');
 info.getRange('C4:C9').values = [
-  ['JWQ79803 MPW'], ['数模接口表'], [null], ['1.2'], ['待评审（2026-12-05）'],
-  ['端口清单：JWQ79803_MPW_interface_ports.xlsx。系统时钟、系统复位与 DFT 接口均从数字顶层视角描述。'],
+  ['MPW'], ['数模接口表'], [null], ['1.2'], ['待评审（2026-12-05）'],
+  ['端口清单：MPW_interface_ports.xlsx。系统时钟、系统复位与 DFT 接口均从数字顶层视角描述。'],
 ];
 info.getRange('C9').format.wrapText = true;
 info.getRange('B9:C9').format.rowHeight = 60;
@@ -95,8 +95,8 @@ info.getRange('B18:C21').values = [
   ['Info', '项目信息'], ['Usage', '模板列说明'], ['History', '版本记录'], ['interface', '项目数模接口'],
 ];
 info.getRange('B23:C27').values = [
-  ['DFT 功能参考', 'JWQ79612_8244_analog_digital_interface.xlsx，interface 第 51–61 行。驱动来源见本表 interface 页 Source 列。'],
-  ['MPW 扫描口令', 'JWQ79803_registers_user.xlsx，IPREGMAP_rel1.0.0 第 102–103 行，scan_mode 和 scan_fast。'],
+  ['DFT 功能参考', 'reference_analog_digital_interface.xlsx，interface 第 51–61 行。驱动来源见本表 interface 页 Source 列。'],
+  ['MPW 扫描口令', 'registers_user.xlsx，IPREGMAP_rel1.0.0 第 102–103 行，scan_mode 和 scan_fast。'],
   ['竞品引脚', 'Infineon TLE9180D-32QK 数据手册 §2.2 列出封装引脚及功能，未公开本表内部生产测试接口的定义。'],
   ['竞品自检', '同一手册 §13.9 描述器件自检模式。本表 DFT 组描述 MPW 生产测试接口。'],
   ['DFT 评审范围', 'DFT 各测试模式的取值为接口评审建议。MPW 顶层接线、ATE PAD 分配与扫描链插入待确认。'],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a ROM .dat file from JWQ79803_OTP_Config.xlsm."""
+"""Generate a ROM .dat file from OTP_Config.xlsm."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from typing import Iterable
 from openpyxl import load_workbook
 
 
-DEFAULT_INPUT = "JWQ79803_OTP_Config.xlsm"
+DEFAULT_INPUT = "OTP_Config.xlsm"
 DEFAULT_SHEET = "efuse_table"
 DEFAULT_OUTPUT = "rom.dat"
 

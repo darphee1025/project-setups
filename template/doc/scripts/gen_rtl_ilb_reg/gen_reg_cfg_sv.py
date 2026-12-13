@@ -14,9 +14,9 @@ from openpyxl import load_workbook
 from gen_rom_dat import parse_int
 
 
-DEFAULT_INPUT = "JWQ79803_registers_user.xlsx"
+DEFAULT_INPUT = "registers_user.xlsx"
 DEFAULT_SHEET = "IPREGMAP_rel1.0.0"
-DEFAULT_OUTPUT = "jwq79803_user_reg_cfg_pkg.sv"
+DEFAULT_OUTPUT = "user_reg_cfg_pkg.sv"
 
 
 SV_KEYWORDS = {
@@ -509,7 +509,7 @@ def main() -> int:
     parser.add_argument("-o", "--output", default=DEFAULT_OUTPUT, help="output .sv file")
     parser.add_argument(
         "--package",
-        default="jwq79803_user_reg_cfg_pkg",
+        default="user_reg_cfg_pkg",
         help="generated SystemVerilog package name",
     )
     parser.add_argument(
